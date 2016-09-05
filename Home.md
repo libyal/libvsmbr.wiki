@@ -1,1 +1,18 @@
-Welcome to the libvsmbr wiki!
+Library and tools to access the Master Boot Record (MBR) volume system.
+
+Note that this project currently only focuses on the analysis of the format.
+
+Project information:
+
+* Status: experimental
+* Licence: LGPLv3+
+
+Planned:
+
+* Finish library
+
+For more information see:
+
+* [How to build from source](https://github.com/libyal/libvsmbr/wiki/Building)
+* [Downloads](https://github.com/libyal/libvsmbr/releases)
+
