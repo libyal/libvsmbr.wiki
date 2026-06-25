@@ -52,7 +52,7 @@ Some examples of common run-time errors:
 The procedure entry point DecodePointer could not be located in the dynamic link library KERNEL32.DLL
 ```
 
-You are likely trying to run an executable created by Visual Studio 2010 or later on a version of Windows that is no longer supported. 
+You are likely trying to run an executable created by Visual Studio 2010 or later on a version of Windows that is no longer supported.
 
 ## Format or behavioral errors
 ### Verbose and debug output
@@ -69,7 +69,7 @@ If you want to report one of these please include the back trace.
 ### GNU Compiler Collection (GCC)
 Compile libvsmbr with debug symbols:
 ```
-CPPCFLAGS=-g ./configure --enable-shared=no
+CPPCFLAGS=-g ./configure --disable-shared
 make
 ```
 

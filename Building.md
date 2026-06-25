@@ -81,6 +81,7 @@ To retrieve the source from the git repository make sure to install:
 * automake
 * autopoint or gettextize
 * libtoolize
+* make
 * pkg-config
 
 To download and prepare the source for building run:
@@ -97,14 +98,14 @@ The source from the git repository will not work without synchronizing the libra
 
 On Debian based Linux distributions such as Ubuntu install the following packages:
 ```
-sudo apt install git autoconf automake autopoint libtool pkg-config
+sudo apt install git autoconf automake autopoint libtool make pkg-config
 ```
 
 ### Fedora
 
 On Fedora based Linux distributions install the following packages:
 ```
-sudo dnf install git autoconf automake gettext-devel libtool pkg-config
+sudo dnf install git autoconf automake gettext-devel libtool make pkg-config
 ```
 
 ### macOS
@@ -112,7 +113,7 @@ sudo dnf install git autoconf automake gettext-devel libtool pkg-config
 On macOS the XCode command line tools no longer provide the autotools you can obtain them e.g. via [MacPorts](https://www.macports.org/).
 Install the following packages:
 ```
-sudo port install git autoconf automake gettext libtool pkgconfig
+sudo port install git autoconf automake gettext libtool make pkgconfig
 ```
 
 ### Microsoft Visual Studio
@@ -164,9 +165,9 @@ To enable verbose and debug output support add --enable-verbose-output and --ena
 This will generate vast amounts of debug information on stderr when the tools are run with -v.
 
 ## Static library
-To make a static library add --enable-shared=no to configure, .e.g:
+To make a static library add --disable-shared to configure, .e.g:
 ```
-./configure --enable-shared=no
+./configure --disable-shared
 ```
 
 ## Static executables
@@ -175,14 +176,14 @@ Some distributions provide separate packages for static versions of libraries. M
 * glibc
 
 
-To make static executables add --enable-static-executables=yes to configure, .e.g:
+To make static executables add --enable-static-executables to configure, .e.g:
 ```
-./configure --enable-static-executables=yes
+./configure --enable-static-executables
 ```
 
 Check if the executables can be run.
 
-Disable multi-thread support with `--enable-multi-threading-support=no` if you get an error similar to:
+Disable multi-thread support with `--disable-multi-threading-support` if you get an error similar to:
 ```
 libcthreads_read_write_lock_grab_for_write: unable to lock read/write lock for write with error: Deadlock condition detected.
 ```
@@ -264,16 +265,16 @@ To compile libvsmbr using MinGW you'll need:
 
 To build use:
 ```
-mingw32-configure --prefix=/opt/local/i386-mingw32 --enable-winapi=yes
+mingw32-configure --prefix=/opt/local/i386-mingw32 --enable-winapi
 mingw32-make
 ```
 
-It is recommended that you use WINAPI support but it is possible to compile libvsmbr without it (--enable-winapi=no).
+It is recommended that you use WINAPI support but it is possible to compile libvsmbr without it (--disable-winapi).
 The default behavior is that configure will try to auto-detect MinGW and enable WINAPI support.
 
 If mingw32-configure and mingw32-make are not available you can build it with:
 ```
-./configure --host=i386-mingw32 --prefix=/opt/local/i386-mingw32 --enable-winapi=yes
+./configure --host=i386-mingw32 --prefix=/opt/local/i386-mingw32 --enable-winapi
 make
 ```
 
@@ -290,7 +291,7 @@ MINGWFLAGS="-mwin32 -mconsole -march=i586 "
 CFLAGS="$MINGWFLAGS"
 CXXFLAGS="$MINGWFLAGS"
 
-CC=$CC CXX=$CXX AR=$AR OBJDUMP=$OBJDUMP RANLIB=$RANLIB STRIP=$STRIP ./configure --host=i586-mingw32msvc --prefix=/opt/local/i386-mingw32 --enable-winapi=yes
+CC=$CC CXX=$CXX AR=$AR OBJDUMP=$OBJDUMP RANLIB=$RANLIB STRIP=$STRIP ./configure --host=i586-mingw32msvc --prefix=/opt/local/i386-mingw32 --enable-winapi
 CC=$CC CXX=$CXX AR=$AR OBJDUMP=$OBJDUMP RANLIB=$RANLIB STRIP=$STRIP CFLAGS="$CFLAGS" CXXFLAGS="$CXXFLAGS" make
 ```
 
@@ -301,7 +302,7 @@ If you get compiler errors like:
 
 That means WINVER is not set or set to a version predating Windows XP (0x0501) and you'll have to set WINVER manually like:
 ```
-CFLAGS=-DWINVER=0x0501 ./configure --host=i386-mingw32 --enable-winapi=yes
+CFLAGS=-DWINVER=0x0501 ./configure --host=i386-mingw32 --enable-winapi
 ```
 
 You should end up with the following DLL:
